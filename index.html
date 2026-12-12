@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <b>Vivid - платформа обмена</b>
+</header>
+
+<main class="container">
+
+    <h1>Объявления</h1>
+
+    <nav class="tabs">
+        <button class="active" data-page="ads">Каталог вещей</button>
+        <button data-page="booking">Заявки</button>
+        <button data-page="notice">Уведомления</button>
+    </nav>
+
+    <section id="ads" class="page active">
+        <h2>Список вещей</h2>
+
+        <div class="toolbar">
+            <input id="searchInput" placeholder="Поиск...">
+
+            <select id="categoryFilter">
+                <option value="">Все категории</option>
+                <option>Для комнаты</option>
+                <option>Учёба</option>
+                <option>Техника</option>
+                <option>Одежда</option>
+                <option>Другое</option>
+            </select>
+        </div>
+
+        <div id="items" class="grid"></div>
+
+        <div class="form-card">
+            <h2>Добавить вещь</h2>
+
+            <form id="addForm">
+                <label>Название</label>
+                <input id="title" required>
+
+                <label>Категория</label>
+                <select id="category">
+                    <option>Для комнаты</option>
+                    <option>Учёба</option>
+                    <option>Техника</option>
+                    <option>Одежда</option>
+                    <option>Другое</option>
+                </select>
+
+                <label>Описание</label>
+                <textarea id="desc" required></textarea>
+
+                <label>Номер комнаты</label>
+                <input id="room" required>
+
+                <button type="submit">Добавить</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="booking" class="page">
+        <h2>Новая заявка</h2>
+
+        <div class="form-card">
+            <label>Вещь</label>
+            <select id="itemSelect"></select>
+
+            <label>Сообщение</label>
+            <input id="requestText">
+
+            <button id="sendRequest">Отправить</button>
+        </div>
+
+        <h2>Все заявки</h2>
+        <div id="requests"></div>
+    </section>
+
+    <section id="notice" class="page">
+        <h2>Уведомления</h2>
+
+        <button id="readAll">Отметить все прочитанными</button>
+
+        <div id="notifications"></div>
+    </section>
+
+</main>
+
+<div id="message" class="message"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

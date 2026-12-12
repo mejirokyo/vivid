@@ -1,0 +1,163 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #222;
+    font-size: 14px;
+}
+
+header {
+    padding: 18px 25px;
+    border-bottom: 1px solid #ccc;
+    font-size: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 8px 13px;
+    border: 1px solid #999;
+    background: #eee;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #aaa;
+    margin-bottom: 12px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+.tabs {
+    display: flex;
+    gap: 5px;
+    margin: 20px 0;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 8px;
+}
+
+.tabs button.active {
+    background: #ddd;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+}
+
+.toolbar input {
+    max-width: 250px;
+}
+
+.toolbar select {
+    max-width: 200px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.item, .form-card, .request, .notice {
+    border: 1px solid #ccc;
+    padding: 13px;
+    margin-bottom: 12px;
+}
+
+.item h3 {
+    margin-top: 5px;
+}
+
+.item p {
+    line-height: 1.4;
+}
+
+.form-card {
+    margin-top: 25px;
+    max-width: 550px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.request-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.notice {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.message {
+    display: none;
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    background: #333;
+    color: white;
+    padding: 12px;
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar input, .toolbar select {
+        max-width: none;
+    }
+}
