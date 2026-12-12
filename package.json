@@ -1,0 +1,8 @@
+{
+  "name": "friends-web-app",
+  "version": "1.0.0",
+  "description": "Web application",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
