@@ -7,36 +7,61 @@ let database = {
     notifications: []
 };
 
+let isSaving = false;
+let saveQueue = Promise.resolve();
+
 function saveDatabase() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
+    const snapshot = JSON.stringify(database);
+    saveQueue = saveQueue.then(async () => {
+        isSaving = true;
+        try {
+            const response = await fetch('/api/database', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: snapshot
+            });
+            if (!response.ok) {
+                const result = await response.json().catch(() => ({}));
+                throw new Error(result.error || 'Не удалось сохранить данные');
+            }
+        } catch (error) {
+            console.error(error);
+            showMessage('Ошибка сохранения. Обновляем данные...');
+            await loadDatabase();
+        } finally {
+            isSaving = false;
+        }
+    });
+    return saveQueue;
 }
 
 async function loadDatabase() {
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-
-        if (saved) {
-            database = JSON.parse(saved);
-        } else {
-            const response = await fetch('database.json');
-
-            if (!response.ok) {
-                throw new Error('Ошибка загрузки JSON');
-            }
-
-            database = await response.json();
-
-            database.items ||= [];
-            database.requests ||= [];
-            database.notifications ||= [];
-
-            saveDatabase();
-        }
-
+        const response = await fetch('/api/database', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Ошибка загрузки данных');
+        database = await response.json();
+        database.items ||= [];
+        database.requests ||= [];
+        database.notifications ||= [];
         render();
     } catch (error) {
         console.error(error);
         showMessage('Ошибка загрузки данных');
+    }
+}
+
+async function refreshDatabase() {
+    if (isSaving) return;
+    try {
+        const response = await fetch('/api/database', { cache: 'no-store' });
+        if (!response.ok) return;
+        const latest = await response.json();
+        if (JSON.stringify(latest) !== JSON.stringify(database)) {
+            database = latest;
+            render();
+        }
+    } catch (error) {
+        console.error(error);
     }
 }
 
@@ -397,3 +422,4 @@ document.addEventListener('click', event => {
 });
 
 loadDatabase();
+setInterval(refreshDatabase, 5000);
