@@ -1,6 +1,9 @@
+
+
 {
   "name": "vivid",
   "version": "1.0.0",
+  "private": true,
   "description": "Vivid student exchange platform",
   "scripts": {
     "start": "node server.js"

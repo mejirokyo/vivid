@@ -7,11 +7,16 @@ let database = {
     notifications: []
 };
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 150bd38 (изменение server.js)
 let isSaving = false;
 let saveQueue = Promise.resolve();
 
 function saveDatabase() {
     const snapshot = JSON.stringify(database);
+<<<<<<< HEAD
     saveQueue = saveQueue.then(async () => {
         isSaving = true;
         try {
@@ -27,22 +32,64 @@ function saveDatabase() {
         } catch (error) {
             console.error(error);
             showMessage('Ошибка сохранения. Обновляем данные...');
+=======
+
+    saveQueue = saveQueue.then(async () => {
+        isSaving = true;
+
+        try {
+            const response = await fetch('/api/database', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: snapshot
+            });
+
+            if (!response.ok) {
+                throw new Error('Ошибка сохранения');
+            }
+        } catch (error) {
+            console.error(error);
+            showMessage('Ошибка сохранения данных');
+>>>>>>> 150bd38 (изменение server.js)
             await loadDatabase();
         } finally {
             isSaving = false;
         }
     });
+<<<<<<< HEAD
+=======
+
+>>>>>>> 150bd38 (изменение server.js)
     return saveQueue;
 }
 
 async function loadDatabase() {
     try {
+<<<<<<< HEAD
         const response = await fetch('/api/database', { cache: 'no-store' });
         if (!response.ok) throw new Error('Ошибка загрузки данных');
         database = await response.json();
         database.items ||= [];
         database.requests ||= [];
         database.notifications ||= [];
+=======
+        const response = await fetch('/api/database', {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('Ошибка загрузки');
+        }
+
+        database = await response.json();
+
+        database.items ||= [];
+        database.requests ||= [];
+        database.notifications ||= [];
+
+>>>>>>> 150bd38 (изменение server.js)
         render();
     } catch (error) {
         console.error(error);
@@ -52,10 +99,23 @@ async function loadDatabase() {
 
 async function refreshDatabase() {
     if (isSaving) return;
+<<<<<<< HEAD
     try {
         const response = await fetch('/api/database', { cache: 'no-store' });
         if (!response.ok) return;
         const latest = await response.json();
+=======
+
+    try {
+        const response = await fetch('/api/database', {
+            cache: 'no-store'
+        });
+
+        if (!response.ok) return;
+
+        const latest = await response.json();
+
+>>>>>>> 150bd38 (изменение server.js)
         if (JSON.stringify(latest) !== JSON.stringify(database)) {
             database = latest;
             render();
@@ -65,6 +125,10 @@ async function refreshDatabase() {
     }
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 150bd38 (изменение server.js)
 function showMessage(text) {
     const element = document.getElementById('message');
 
