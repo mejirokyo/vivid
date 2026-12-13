@@ -7,32 +7,11 @@ let database = {
     notifications: []
 };
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 150bd38 (изменение server.js)
 let isSaving = false;
 let saveQueue = Promise.resolve();
 
 function saveDatabase() {
     const snapshot = JSON.stringify(database);
-<<<<<<< HEAD
-    saveQueue = saveQueue.then(async () => {
-        isSaving = true;
-        try {
-            const response = await fetch('/api/database', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: snapshot
-            });
-            if (!response.ok) {
-                const result = await response.json().catch(() => ({}));
-                throw new Error(result.error || 'Не удалось сохранить данные');
-            }
-        } catch (error) {
-            console.error(error);
-            showMessage('Ошибка сохранения. Обновляем данные...');
-=======
 
     saveQueue = saveQueue.then(async () => {
         isSaving = true;
@@ -47,40 +26,31 @@ function saveDatabase() {
             });
 
             if (!response.ok) {
-                throw new Error('Ошибка сохранения');
+                const result = await response.json().catch(() => ({}));
+                throw new Error(
+                    result.error || 'Не удалось сохранить данные'
+                );
             }
         } catch (error) {
             console.error(error);
             showMessage('Ошибка сохранения данных');
->>>>>>> 150bd38 (изменение server.js)
             await loadDatabase();
         } finally {
             isSaving = false;
         }
     });
-<<<<<<< HEAD
-=======
 
->>>>>>> 150bd38 (изменение server.js)
     return saveQueue;
 }
 
 async function loadDatabase() {
     try {
-<<<<<<< HEAD
-        const response = await fetch('/api/database', { cache: 'no-store' });
-        if (!response.ok) throw new Error('Ошибка загрузки данных');
-        database = await response.json();
-        database.items ||= [];
-        database.requests ||= [];
-        database.notifications ||= [];
-=======
         const response = await fetch('/api/database', {
             cache: 'no-store'
         });
 
         if (!response.ok) {
-            throw new Error('Ошибка загрузки');
+            throw new Error('Ошибка загрузки данных');
         }
 
         database = await response.json();
@@ -89,7 +59,6 @@ async function loadDatabase() {
         database.requests ||= [];
         database.notifications ||= [];
 
->>>>>>> 150bd38 (изменение server.js)
         render();
     } catch (error) {
         console.error(error);
@@ -99,12 +68,6 @@ async function loadDatabase() {
 
 async function refreshDatabase() {
     if (isSaving) return;
-<<<<<<< HEAD
-    try {
-        const response = await fetch('/api/database', { cache: 'no-store' });
-        if (!response.ok) return;
-        const latest = await response.json();
-=======
 
     try {
         const response = await fetch('/api/database', {
@@ -115,7 +78,6 @@ async function refreshDatabase() {
 
         const latest = await response.json();
 
->>>>>>> 150bd38 (изменение server.js)
         if (JSON.stringify(latest) !== JSON.stringify(database)) {
             database = latest;
             render();
@@ -125,12 +87,10 @@ async function refreshDatabase() {
     }
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 150bd38 (изменение server.js)
 function showMessage(text) {
     const element = document.getElementById('message');
+
+    if (!element) return;
 
     element.textContent = text;
     element.style.display = 'block';
@@ -193,7 +153,11 @@ function renderItems() {
                 <p>Категория: ${escapeHTML(item.category)}</p>
                 <p>Комната: ${escapeHTML(item.room)}</p>
                 <p>Статус: ${escapeHTML(item.status)}</p>
-                <button type="button" data-action="delete-item" data-id="${item.id}">
+                <button
+                    type="button"
+                    data-action="delete-item"
+                    data-id="${item.id}"
+                >
                     Удалить
                 </button>
             </div>
@@ -229,16 +193,29 @@ function renderRequests() {
 
                 ${request.status === 'Ожидает подтверждения' ? `
                     <div class="request-actions">
-                        <button type="button" data-action="accept" data-id="${request.id}">
+                        <button
+                            type="button"
+                            data-action="accept"
+                            data-id="${request.id}"
+                        >
                             Принять
                         </button>
-                        <button type="button" data-action="reject" data-id="${request.id}">
+
+                        <button
+                            type="button"
+                            data-action="reject"
+                            data-id="${request.id}"
+                        >
                             Отклонить
                         </button>
                     </div>
                 ` : ''}
 
-                <button type="button" data-action="delete-request" data-id="${request.id}">
+                <button
+                    type="button"
+                    data-action="delete-request"
+                    data-id="${request.id}"
+                >
                     Удалить заявку
                 </button>
             </div>
@@ -261,7 +238,11 @@ function renderNotifications() {
                 </div>
 
                 ${!notification.read ? `
-                    <button type="button" data-action="read" data-id="${notification.id}">
+                    <button
+                        type="button"
+                        data-action="read"
+                        data-id="${notification.id}"
+                    >
                         Прочитано
                     </button>
                 ` : ''}
@@ -292,6 +273,7 @@ document.getElementById('addForm').addEventListener('submit', event => {
     });
 
     saveDatabase();
+
     event.target.reset();
     render();
 
@@ -299,7 +281,10 @@ document.getElementById('addForm').addEventListener('submit', event => {
 });
 
 document.getElementById('sendRequest').addEventListener('click', () => {
-    const itemId = Number(document.getElementById('itemSelect').value);
+    const itemId = Number(
+        document.getElementById('itemSelect').value
+    );
+
     const text = document.getElementById('requestText').value.trim();
 
     const item = database.items.find(x => x.id === itemId);
@@ -418,7 +403,9 @@ function deleteRequest(id) {
 }
 
 function readNotification(id) {
-    const notification = database.notifications.find(x => x.id === id);
+    const notification = database.notifications.find(
+        x => x.id === id
+    );
 
     if (!notification) return;
 
@@ -437,9 +424,11 @@ document.getElementById('readAll').addEventListener('click', () => {
     renderNotifications();
 });
 
-document.getElementById('searchInput').addEventListener('input', renderItems);
+document.getElementById('searchInput')
+    .addEventListener('input', renderItems);
 
-document.getElementById('categoryFilter').addEventListener('change', renderItems);
+document.getElementById('categoryFilter')
+    .addEventListener('change', renderItems);
 
 document.querySelector('.tabs').addEventListener('click', event => {
     const button = event.target.closest('button[data-page]');
@@ -451,7 +440,10 @@ document.querySelector('.tabs').addEventListener('click', event => {
     });
 
     document.querySelectorAll('.page').forEach(page => {
-        page.classList.toggle('active', page.id === button.dataset.page);
+        page.classList.toggle(
+            'active',
+            page.id === button.dataset.page
+        );
     });
 });
 
