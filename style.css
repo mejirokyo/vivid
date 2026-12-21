@@ -579,14 +579,3 @@ select:focus {
     }
 }
 
-.grid > .item {
-    border-radius: 0 !important;
-}
-
-.grid > .item .item-image {
-    border-radius: 0 !important;
-}
-
-.grid > .item .item-image img {
-    border-radius: 0 !important;
-}
