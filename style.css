@@ -579,3 +579,6 @@ select:focus {
     }
 }
 
+.item-content {
+    padding-left: 25px !important;
+}
