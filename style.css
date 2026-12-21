@@ -591,9 +591,9 @@ select:focus {
 }
 
 .grid > .item {
-    min-height: 330px !important;
+    min-height: 30px !important;
 }
 
 .item-image {
-    height: 190px !important;
+    height: 30px !important;
 }
