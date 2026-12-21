@@ -577,3 +577,43 @@ select:focus {
     }
 }
 
+#requests button,
+#notifications button,
+#readAll {
+    min-height: 40px;
+    padding: 10px 20px;
+    border: 1px solid #397653;
+    border-radius: 10px;
+    background: #397653;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#requests button:hover,
+#notifications button:hover,
+#readAll:hover {
+    background: #24543b;
+    transform: translateY(-2px);
+}
+
+#requests button[data-action="delete-request"] {
+    background: #ffffff;
+    color: #737b7b;
+    border-color: #e5e5df;
+}
+
+#requests button[data-action="delete-request"]:hover {
+    background: #f8f7f2;
+    transform: none;
+}
+
+.request-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
