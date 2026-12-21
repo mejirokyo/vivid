@@ -4,100 +4,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vivid</title>
+    <title>Vivid — обмен вещами</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <b>Vivid - платформа обмена</b>
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="logo">
+            <span class="logo-icon">❧</span>
+            Vivid
+        </a>
+
+        <nav class="tabs">
+            <button class="active" data-page="ads">Каталог вещей</button>
+            <button data-page="booking">Заявки</button>
+            <button data-page="notice">Уведомления</button>
+        </nav>
+
+        <div class="profile">
+            <span class="bell">♧</span>
+            <span class="avatar">К</span>
+        </div>
+    </div>
 </header>
 
 <main class="container">
 
-    <h1>Объявления</h1>
-
-    <nav class="tabs">
-        <button class="active" data-page="ads">Каталог вещей</button>
-        <button data-page="booking">Заявки</button>
-        <button data-page="notice">Уведомления</button>
-    </nav>
-
     <section id="ads" class="page active">
 
+        <div class="hero">
+            <div>
+                <h1>Объявления</h1>
+                <p>Обменивайся, находи, используй с умом!</p>
+            </div>
+
+            <div class="hero-decoration">♧</div>
+        </div>
+
         <div class="form-card">
-            <h2>Добавить вещь</h2>
+            <h2><span class="plus">+</span> Добавить вещь</h2>
 
-            <form id="addForm">
-                <label>Название</label>
-                <input id="title" required>
+            <form id="addForm" class="add-form">
+                <div class="field">
+                    <label for="title">Название</label>
+                    <input id="title" placeholder="Например: Книга" required>
+                </div>
 
-                <label>Категория</label>
-                <select id="category">
+                <div class="field">
+                    <label for="category">Категория</label>
+                    <select id="category">
+                        <option>Для комнаты</option>
+                        <option>Учёба</option>
+                        <option>Техника</option>
+                        <option>Одежда</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="room">Номер комнаты</label>
+                    <input id="room" placeholder="101" required>
+                </div>
+
+                <div class="field description-field">
+                    <label for="desc">Описание</label>
+                    <input id="desc" placeholder="Краткое описание..." required>
+                </div>
+
+                <button type="submit" class="add-button">Добавить</button>
+            </form>
+        </div>
+
+        <section class="catalog-section">
+            <h2>Список вещей</h2>
+
+            <div class="toolbar">
+                <input id="searchInput" type="search" placeholder="⌕  Поиск...">
+
+                <select id="categoryFilter">
+                    <option value="">Все категории</option>
                     <option>Для комнаты</option>
                     <option>Учёба</option>
                     <option>Техника</option>
                     <option>Одежда</option>
                     <option>Другое</option>
                 </select>
+            </div>
 
-                <label>Описание</label>
-                <textarea id="desc" required></textarea>
-
-                <label>Номер комнаты</label>
-                <input id="room" required>
-
-                <button type="submit">Добавить</button>
-            </form>
-        </div>
-
-        <h2>Список вещей</h2>
-
-        <div class="toolbar">
-            <input id="searchInput" placeholder="Поиск...">
-
-            <select id="categoryFilter">
-                <option value="">Все категории</option>
-                <option>Для комнаты</option>
-                <option>Учёба</option>
-                <option>Техника</option>
-                <option>Одежда</option>
-                <option>Другое</option>
-            </select>
-        </div>
-
-        <div id="items" class="grid"></div>
+            <div id="items" class="grid"></div>
+        </section>
 
     </section>
 
     <section id="booking" class="page">
-
-        <h2>Новая заявка</h2>
-
-        <div class="form-card">
-            <label>Вещь</label>
-            <select id="itemSelect"></select>
-
-            <label>Сообщение</label>
-            <input id="requestText">
-
-            <button id="sendRequest">Отправить</button>
+        <div class="page-heading">
+            <h1>Заявки</h1>
+            <p>Здесь можно отправить запрос на понравившуюся вещь.</p>
         </div>
 
-        <h2>Все заявки</h2>
-        <div id="requests"></div>
+        <div class="form-card request-form">
+            <h2>Новая заявка</h2>
 
+            <label for="itemSelect">Вещь</label>
+            <select id="itemSelect"></select>
+
+            <label for="requestText">Сообщение</label>
+            <input id="requestText" placeholder="Напишите владельцу вещи...">
+
+            <button id="sendRequest" class="add-button">Отправить заявку</button>
+        </div>
+
+        <h2 class="section-title">Все заявки</h2>
+        <div id="requests"></div>
     </section>
 
     <section id="notice" class="page">
+        <div class="page-heading">
+            <h1>Уведомления</h1>
+            <p>Здесь отображаются новости о ваших объявлениях и заявках.</p>
+        </div>
 
-        <h2>Уведомления</h2>
-
-        <button id="readAll">Отметить все прочитанными</button>
+        <button id="readAll" class="secondary-button">
+            Отметить все прочитанными
+        </button>
 
         <div id="notifications"></div>
-
     </section>
+
+    <footer class="footer">
+        <strong>Vivid</strong>
+        <span>Платформа обмена вещами в общежитии</span>
+    </footer>
 
 </main>
 
