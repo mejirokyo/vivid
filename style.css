@@ -579,30 +579,14 @@ select:focus {
     }
 }
 
-.grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
-}
-
 .grid > .item {
-    min-width: 0;
-    min-height: 300px;
+    border-radius: 0 !important;
 }
 
-.item-image {
-    height: 175px;
+.grid > .item .item-image {
+    border-radius: 0 !important;
 }
 
-.item-content {
-    padding: 17px;
-}
-
-.item-content h3 {
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.item-content p {
-    line-height: 1.55;
-    overflow-wrap: anywhere;
+.grid > .item .item-image img {
+    border-radius: 0 !important;
 }
