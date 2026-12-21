@@ -22,7 +22,7 @@ body {
     color: var(--text);
 }
 
-/* Шапка */
+
 
 .header {
     height: 88px;
@@ -101,7 +101,7 @@ body {
     font-size: 19px;
 }
 
-/* Основная область */
+
 
 .container {
     max-width: 1460px;
@@ -117,7 +117,6 @@ body {
     display: block;
 }
 
-/* Заголовок */
 
 .hero {
     min-height: 185px;
@@ -148,7 +147,7 @@ body {
     padding-right: 100px;
 }
 
-/* Форма добавления */
+
 
 .form-card {
     background: var(--white);
@@ -225,7 +224,6 @@ select:focus {
     background: var(--green-dark);
 }
 
-/* Каталог */
 
 .catalog-section {
     margin-top: 35px;
@@ -256,7 +254,7 @@ select:focus {
     padding-left: 18px;
 }
 
-/* Карточки вещей */
+
 
 .grid {
     display: grid;
@@ -306,7 +304,7 @@ select:focus {
     background: var(--green-light);
 }
 
-/* Заявки и уведомления */
+
 
 .page-heading {
     padding: 45px 0 30px;
@@ -349,7 +347,7 @@ select:focus {
     background: var(--green-light);
 }
 
-/* Подвал */
+
 
 .footer {
     border-top: 1px solid var(--border);
@@ -366,7 +364,7 @@ select:focus {
     font-size: 20px;
 }
 
-/* Сообщения */
+
 
 .message {
     position: fixed;
@@ -380,7 +378,7 @@ select:focus {
     z-index: 10;
 }
 
-/* Адаптация под телефон */
+
 
 @media (max-width: 1050px) {
     .add-form {
@@ -469,7 +467,7 @@ select:focus {
     }
 }
 
-/* Обновлённые карточки каталога */
+
 
 .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -593,18 +591,35 @@ select:focus {
 #items {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: stretch;
     gap: 22px;
+    align-items: stretch;
 }
 
-#items .item {
-    height: auto !important;
-    min-height: 30px !important;
+#items > .item {
     width: 100%;
+    min-height: 300px;
+    height: auto;
+    padding: 0;
     box-sizing: border-box;
 }
 
-#items .item-image {
-    height: 30px !important;
+#items > .item .item-image {
     width: 100%;
+    height: 165px;
+}
+
+#items > .item .item-content {
+    padding: 15px 17px 17px;
+}
+
+@media (max-width: 1050px) {
+    #items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    #items {
+        grid-template-columns: 1fr;
+    }
 }
