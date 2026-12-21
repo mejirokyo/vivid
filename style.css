@@ -590,10 +590,21 @@ select:focus {
     box-sizing: border-box;
 }
 
-.grid > .item {
-    min-height: 30px !important;
+#items {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
 }
 
-.item-image {
+#items .item {
+    height: auto !important;
+    min-height: 30px !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#items .item-image {
     height: 30px !important;
+    width: 100%;
 }
