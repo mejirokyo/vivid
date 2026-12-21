@@ -589,3 +589,11 @@ select:focus {
     padding-right: 20px !important;
     box-sizing: border-box;
 }
+
+.grid > .item {
+    min-height: 330px !important;
+}
+
+.item-image {
+    height: 190px !important;
+}
