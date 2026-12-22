@@ -47,6 +47,14 @@
             "description": "винтаж",
             "room": "141",
             "status": "Доступна"
+        },
+        {
+            "id": 1797940224832,
+            "title": "Юбка",
+            "category": "Одежда",
+            "description": "винтаж",
+            "room": "717",
+            "status": "Доступна"
         }
     ],
     "requests": [
